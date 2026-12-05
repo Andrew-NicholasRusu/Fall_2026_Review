@@ -1,0 +1,160 @@
+<Window x:Class="VehicleServiceManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vehicle Service Manager" Height="780" Width="1100"
+        MinHeight="620" MinWidth="850" WindowStartupLocation="CenterScreen"
+        Background="#F3F6FA">
+    <Window.Resources>
+        <SolidColorBrush x:Key="InkBrush" Color="#18324B" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#176B87" />
+
+        <!-- Implicit style: all TextBoxes share the same padding and border treatment. -->
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="9,7" />
+            <Setter Property="Margin" Value="0,4,0,10" />
+            <Setter Property="BorderBrush" Value="#BCCAD5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+
+        <!-- Explicit style: buttons opt into this style and gain a hover state. -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="14,9" />
+            <Setter Property="Margin" Value="0,5,8,5" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#0E4D67" />
+                    <Setter Property="Opacity" Value="0.9" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#AAB7C2" />
+                    <Setter Property="Foreground" Value="#EEF2F5" />
+                    <Setter Property="Cursor" Value="Arrow" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SectionCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#DFE7ED" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="18" />
+            <Setter Property="Margin" Value="0,0,14,14" />
+        </Style>
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#41576B" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource InkBrush}" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+            <StackPanel>
+                <Viewbox Height="42" Stretch="Uniform" HorizontalAlignment="Left">
+                    <TextBlock Text="Vehicle Service Manager" Foreground="White" FontSize="30" FontWeight="Bold" />
+                </Viewbox>
+                <TextBlock Text="Register vehicles, select service, and track requests" Foreground="#D2E2EC" Margin="1,5,0,0" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="2,0,0,12">
+            <TextBlock Text="{Binding WelcomeMessage}" Foreground="{StaticResource InkBrush}" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="   Customer preview: " Foreground="#64798A" Margin="14,0,0,0" />
+            <TextBlock x:Name="CustomerNamePreview" Text="{Binding Text, ElementName=CustomerNameInput, UpdateSourceTrigger=PropertyChanged}" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.05*" />
+                    <ColumnDefinition Width="0.95*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Customer and vehicle" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="Customer name" Style="{StaticResource FieldLabelStyle}" />
+                            <TextBox x:Name="CustomerNameInput" AutomationProperties.Name="Customer name" />
+                            <TextBlock Text="Phone number" Style="{StaticResource FieldLabelStyle}" />
+                            <TextBox x:Name="PhoneNumberInput" AutomationProperties.Name="Phone number" />
+                            <TextBlock Text="Vehicle make and model" Style="{StaticResource FieldLabelStyle}" />
+                            <TextBox x:Name="VehicleInput" AutomationProperties.Name="Vehicle make and model" />
+                            <TextBlock Text="Manufacturing year" Style="{StaticResource FieldLabelStyle}" />
+                            <TextBox x:Name="ManufacturingYearInput" AutomationProperties.Name="Manufacturing year" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Maintenance package" Style="{StaticResource SectionTitleStyle}" />
+                            <RadioButton x:Name="BasicPackageRadio" Content="Basic Inspection  ·  $50" GroupName="Package" IsChecked="True" Margin="0,3,0,8" />
+                            <RadioButton x:Name="StandardPackageRadio" Content="Standard Maintenance  ·  $120" GroupName="Package" Margin="0,3,0,8" />
+                            <RadioButton x:Name="PremiumPackageRadio" Content="Premium Maintenance  ·  $200" GroupName="Package" Margin="0,3,0,8" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}" Margin="0,0,14,0">
+                        <StackPanel>
+                            <TextBlock Text="Additional services" Style="{StaticResource SectionTitleStyle}" />
+                            <CheckBox x:Name="OilChangeCheck" Content="Oil Change  ·  $60" IsEnabled="False" Margin="0,3,0,8" />
+                            <CheckBox x:Name="TireRotationCheck" Content="Tire Rotation  ·  $40" IsEnabled="False" Margin="0,3,0,8" />
+                            <CheckBox x:Name="BrakeInspectionCheck" Content="Brake Inspection  ·  $35" IsEnabled="False" Margin="0,3,0,10" />
+                            <CheckBox x:Name="RequestStatusCheck" Content="Service Request Status" IsThreeState="True" IsChecked="False" Checked="RequestStatusCheck_Changed" Unchecked="RequestStatusCheck_Changed" Indeterminate="RequestStatusCheck_Changed" FontWeight="Bold" Margin="0,8,0,4" />
+                            <TextBlock x:Name="RequestStatusText" Text="Not Started — additional services are disabled; submission is unavailable." TextWrapping="Wrap" Foreground="#65798A" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <Border Style="{StaticResource SectionCardStyle}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Current request" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock x:Name="CurrentRequestSummary" Text="Choose a package and services, then calculate the cost." TextWrapping="Wrap" Foreground="#52697B" Margin="0,0,0,10" />
+                            <TextBlock x:Name="CurrentTotalText" Text="Current total: $0.00" FontSize="23" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Margin="0,4,0,10" />
+                            <WrapPanel>
+                                <Button Content="Calculate Cost" Style="{StaticResource ActionButtonStyle}" Click="CalculateCostButton_Click" />
+                                <Button x:Name="SubmitRequestButton" Content="Submit Request" Style="{StaticResource ActionButtonStyle}" Click="SubmitRequestButton_Click" IsEnabled="False" />
+                            </WrapPanel>
+                            <WrapPanel Margin="0,7,0,0">
+                                <Button Content="View Requests" Style="{StaticResource ActionButtonStyle}" Click="ViewRequestsButton_Click" />
+                                <Button Content="Calculate Revenue" Style="{StaticResource ActionButtonStyle}" Click="CalculateRevenueButton_Click" />
+                                <Button Content="Clear Form" Style="{StaticResource ActionButtonStyle}" Click="ClearFormButton_Click" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}" Margin="0">
+                        <StackPanel>
+                            <TextBlock Text="Registered service requests" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock x:Name="RequestCountText" Text="Requests: 0" Foreground="#52697B" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <ListBox x:Name="RequestsListBox" MinHeight="210" MaxHeight="340" BorderBrush="#DFE7ED" Padding="4" />
+                            <TextBlock x:Name="RevenueText" Text="Combined request value: $0.00" Foreground="{StaticResource AccentBrush}" FontSize="16" FontWeight="Bold" Margin="0,12,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="3" Text="Request data is held in memory for this session." Foreground="#718494" FontSize="12" Margin="0,12,0,0" />
+    </Grid>
+</Window>
